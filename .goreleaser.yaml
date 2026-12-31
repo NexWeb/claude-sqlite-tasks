@@ -1,0 +1,40 @@
+version: 2
+
+project_name: claude-tasks-mcp
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: claude-tasks-mcp
+    main: .
+    binary: claude-tasks-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    goos:
+      - darwin
+      - linux
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  draft: false
+  replace_existing_artifacts: true

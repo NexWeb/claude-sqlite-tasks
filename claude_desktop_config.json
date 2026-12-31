@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sqlite-tasks": {
+      "command": "/usr/local/bin/claude-tasks-mcp",
+      "args": ["--db", "/Users/you/.claude/tasks.db"]
+    }
+  }
+}
